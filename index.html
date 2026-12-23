@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harsh Gadhiya | Data Scientist</title>
+  <meta name="description" content="Portfolio of Harsh Gadhiya, data scientist and MSc Data Science student at Lancaster University.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="#about">Harsh Gadhiya</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="wrap layout">
+
+    <aside class="profile">
+      <img src="assets/images/my.jpeg" alt="Portrait of Harsh Gadhiya" width="220" height="220">
+      <h1>Harsh Gadhiya</h1>
+      <p>MSc Data Science student<br>Backend API Developer<br>Teaching Assistant</p>
+      <p class="affiliation">Lancaster University<br>Lancaster, United Kingdom</p>
+      <ul>
+        <li><a href="mailto:harshway08@gmail.com">harshway08@gmail.com</a></li>
+        <li><a href="https://github.com/harshxtech">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/harsh-gadhiya">LinkedIn</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I am a data scientist with a strong foundation in SQL, Python, machine learning, deep learning, server logic and data workflows. I have more than three years of experience as a data science mentor and trainer, working with real datasets, queries, scripts and data pipelines.</p>
+      <p>I am currently studying for an MSc in Data Science at Lancaster University.</p>
+      <h3>Interests</h3>
+      <ul>
+        <li>Machine learning and deep learning</li>
+        <li>Natural language processing and large language models</li>
+        <li>Statistics and data analysis</li>
+      </ul>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <article class="entry">
+        <h3>Optimising Data Labelling for Semi-Supervised Machine Learning</h3>
+        <p class="org">Group research project (six members), Lancaster University, with industry sponsor Informed Solutions</p>
+        <h4>Objectives</h4>
+        <ul>
+          <li>Compare semi-supervised pseudo-labelling with full manual labelling for detecting trucks in xView satellite imagery.</li>
+          <li>Test automated quality checks on pseudo-labels and decide where human review is most useful.</li>
+          <li>Explore whether unlabelled detections can suggest finer vehicle sub-classes.</li>
+        </ul>
+        <h4>Findings</h4>
+        <ul>
+          <li>Retraining on unreviewed pseudo-labels reduced F1 from 0.412 to 0.329.</li>
+          <li>Filtering with SAM2 cut false-positive pseudo-labels by 44.9%, with some loss of recall.</li>
+          <li>SAM2 filtering plus human review of the most uncertain 25% of tiles reached an F1 of 0.437, which is 92.7% of the fully labelled result (0.471). The gap was larger on mAP@50 (0.230 against 0.423).</li>
+          <li>Estimated annotation time for the unlabelled pool fell by 83.7%. Human review was simulated using ground-truth boxes.</li>
+          <li>k-means clustering separated large trailers from smaller trucks.</li>
+        </ul>
+        <h4>My contribution</h4>
+        <ul>
+          <li>Model training, running the training iterations, model evaluation and interpreting model confidence.</li>
+        </ul>
+        <p class="tools">Tools: Python, YOLO11, SAM2, k-means, Hungarian matching</p>
+        <p><a href="research-data-labelling.html"><strong>Read more, with graphs &rarr;</strong></a></p>
+      </article>
+      <article class="entry">
+        <h3>A Quantitative Study of AI Usage and Dependency Among Students</h3>
+        <p class="org">Survey of 35 students at a data science institute</p>
+        <h4>Objectives</h4>
+        <ul>
+          <li>Understand how, why and when students use AI in daily life.</li>
+          <li>Measure how dependent students are on AI tools.</li>
+          <li>Identify areas where students need to improve and how dependency could be reduced.</li>
+        </ul>
+        <h4>Findings</h4>
+        <ul>
+          <li>80% of respondents used AI often or very often. The mean AI Usage Index was 3.75 out of 5.</li>
+          <li>The mean AI Dependency Index was 3.39 out of 5, significantly above the neutral value of 3 (one-sample, one-tailed t-test: t = 3.85, p = 0.0002, α = 0.05).</li>
+          <li>77.1% turned to AI first when stuck, 62.9% said it had reduced their own effort, and 57.1% found some tasks difficult without it.</li>
+          <li>74.3% said they still make sure they understand a topic themselves, and 22.9% sometimes accept answers without fully checking them.</li>
+          <li>Learning new concepts had the highest mean usage score (4.03 out of 5).</li>
+        </ul>
+        <p>The sample is small, self-reported and from one institution, so the results may not apply to other students and do not show that AI use causes dependency.</p>
+        <p class="tools">Tools: Python, NumPy, Pandas, Matplotlib, Seaborn, SciPy, Google Forms</p>
+        <p><a href="https://github.com/HarshXtech/AI-dependency-research">Code on GitHub</a></p>
+        <p><a href="research-ai-dependency.html"><strong>Read more, with graphs &rarr;</strong></a></p>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <article class="entry">
+        <h3>Network Security Data System</h3>
+        <p class="org">Phishing detection pipeline</p>
+        <p>An end-to-end pipeline covering data ingestion, validation, transformation, model training and prediction. It compares several classifiers, including random forest, gradient boosting, AdaBoost, decision tree and logistic regression.</p>
+        <p class="tools">Tools: Python, Scikit-learn, MongoDB, MLflow, DagsHub, FastAPI</p>
+        <p><a href="https://github.com/HarshXtech/network-security-system">Code on GitHub</a></p>
+      </article>
+      <article class="entry">
+        <h3>Local LLM Chatbot</h3>
+        <p class="org">Text chat with spoken replies</p>
+        <p>A web app for chatting with a locally run LLM and hearing its replies in a British English voice. Everything runs on the user’s own machine.</p>
+        <p class="tools">Tools: Python, FastAPI, React, Node.js, Ollama (qwen2.5:1.5b), Piper</p>
+        <p><a href="https://github.com/HarshXtech/text-to-speech-qwen2.5-1.5b">Code on GitHub</a></p>
+      </article>
+    </section>
+
+    <section id="tools">
+      <h2>Interactive tools</h2>
+      <p>Small web apps I built to explain statistics visually.</p>
+      <article class="entry">
+        <h3>P-value Visualizer</h3>
+        <p class="org">Binomial distribution</p>
+        <p>Set the number of trials, the observed successes, the null probability and the significance level to see what a p-value means.</p>
+        <p class="tools">Tools: Python, Streamlit, NumPy, Matplotlib, SciPy</p>
+        <p><a href="https://p-value-visualizer.streamlit.app/">Try it</a> | <a href="https://github.com/HarshXtech/p-value-visualizer">Code</a></p>
+      </article>
+      <article class="entry">
+        <h3>Normal Distribution Visualizer</h3>
+        <p class="org">Probability distributions</p>
+        <p>Change the mean and standard deviation and watch the bell curve shift and spread.</p>
+        <p class="tools">Tools: Python, Streamlit, NumPy, Matplotlib</p>
+        <p><a href="https://normal-distribution-visualizer.streamlit.app/">Try it</a> | <a href="https://github.com/HarshXtech/normal-distribution-visualizer">Code</a></p>
+      </article>
+      <article class="entry">
+        <h3>Linear Equation Explorer</h3>
+        <p class="org">Slope and intercept in simple linear regression</p>
+        <p>Adjust the slope and intercept of y = mx + b and see the line change in real time.</p>
+        <p class="tools">Tools: Python, Streamlit, NumPy, Matplotlib</p>
+        <p><a href="https://slop-intercept-tool-for-simple-linear-regression.streamlit.app/">Try it</a> | <a href="https://github.com/HarshXtech/streamlit-ml-apps">Code</a></p>
+      </article>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Teaching Assistant</h3>
+          <span class="dates">Nov 2026 – Present</span>
+        </div>
+        <p class="org">Lancaster University, Lancaster</p>
+        <ul>
+          <li>Mentoring undergraduates on natural language processing, with a focus on AI and LLM development.</li>
+          <li>Teaching CNNs, RNNs, word embeddings, attention and transformers.</li>
+        </ul>
+      </article>
+      <h3>Online course</h3>
+      <p><a href="https://www.udemy.com/course/learn-python-for-data-analysis-d">Python for Data Analysis on Udemy</a>: 12.5 hours of video for beginners covering Python, NumPy, Pandas, Matplotlib and SQLite, with a real-world project.</p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Backend API Developer</h3>
+          <span class="dates">Dec 2026 – Present</span>
+        </div>
+        <p class="org">Lancaster University Health Innovation Centre, Lancaster</p>
+        <ul>
+          <li>Developing AI systems to support teaching, research and professional services across the University.</li>
+          <li>Working with Azure AI Foundry, Microsoft Orleans, MSSM, the virtual actor model, asynchronous communication, documentation and AI architecture.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Data Science Mentor</h3>
+          <span class="dates">Oct 2025 – May 2026</span>
+        </div>
+        <p class="org">Deets Digital, Ahmedabad</p>
+        <ul>
+          <li>Mentored learners in machine learning and deep learning, with a focus on model optimisation.</li>
+          <li>Designed project-based data workflows that simulate real business scenarios.</li>
+          <li>Reviewed and optimised Python scripts and SQL logic, and guided learners in building portfolios.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Data Science Trainer</h3>
+          <span class="dates">Jul 2025 – Sep 2025</span>
+        </div>
+        <p class="org">IT Vedant, Mumbai</p>
+        <ul>
+          <li>Delivered training in SQL, Python, machine learning, Excel, Power BI and data analysis.</li>
+          <li>Used real datasets to teach data extraction, transformation and reporting.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Python Trainer</h3>
+          <span class="dates">Feb 2023 – Jun 2025</span>
+        </div>
+        <p class="org">Amar Infotech, Ahmedabad</p>
+        <ul>
+          <li>Conducted over 100 hands-on Python training sessions, including database integration.</li>
+          <li>Built scripts for data processing, API handling and automation.</li>
+          <li>Mentored students who moved into analytics and data roles.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Python Intern</h3>
+          <span class="dates">Sep 2022 – Feb 2023</span>
+        </div>
+        <p class="org">Excel PTP, Ahmedabad</p>
+        <ul>
+          <li>Assisted with Python fundamentals, data handling and basic database operations.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>MSc Data Science</h3>
+          <span class="dates">2026 – 2027</span>
+        </div>
+        <p class="org">Lancaster University, Lancaster</p>
+        <p>Machine learning, deep learning, statistics and research.</p>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>BSc IT, Cloud and Application Development</h3>
+          <span class="dates">2023 – 2026</span>
+        </div>
+        <p class="org">Gujarat University, Ahmedabad</p>
+        <p>Cloud fundamentals (AWS, Azure), Docker basics, Python and SQL.</p>
+      </article>
+
+      <h3>Languages</h3>
+      <p>English, Hindi, Gujarati</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <table>
+        <tr><th scope="row">Linear algebra</th><td>Vector spaces, matrix operations, eigendecomposition, singular value decomposition (SVD), principal component analysis (PCA)</td></tr>
+        <tr><th scope="row">Calculus</th><td>Multivariable calculus, partial derivatives, gradients, chain rule, Jacobian and Hessian matrices</td></tr>
+        <tr><th scope="row">Probability</th><td>Bernoulli, binomial, Poisson, uniform, exponential and Gaussian distributions, Bayes’ theorem, expectation and variance, central limit theorem</td></tr>
+        <tr><th scope="row">Statistics</th><td>Descriptive and inferential statistics, maximum likelihood estimation, hypothesis testing, t-tests, confidence intervals</td></tr>
+        <tr><th scope="row">Optimisation</th><td>Gradient descent, stochastic and mini-batch gradient descent, momentum, RMSProp, Adam, convexity, L1 and L2 regularisation</td></tr>
+        <tr><th scope="row">Machine learning</th><td>Linear and logistic regression, decision trees, random forests, gradient boosting, support vector machines, k-nearest neighbours, k-means, naive Bayes</td></tr>
+        <tr><th scope="row">Deep learning</th><td>Backpropagation, multilayer perceptrons, CNNs, RNNs, LSTMs, word embeddings, attention, transformers</td></tr>
+        <tr><th scope="row">Programming and tools</th><td>Python, R, SQL, Scikit-learn, NLTK</td></tr>
+      </table>
+    </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Harsh Gadhiya</p>
+  </footer>
+
+</body>
+</html>

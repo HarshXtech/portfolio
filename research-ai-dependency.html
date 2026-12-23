@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Quantitative Study of AI Usage and Dependency Among Students | Harsh Gadhiya</title>
+  <meta name="description" content="Survey analysis of how students use AI and how far they depend on it, with a one-sample t-test.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="index.html#about">Harsh Gadhiya</a>
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><a href="index.html#teaching">Teaching</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap article">
+    <p><a href="index.html#research">&larr; Back to research</a></p>
+    <h1>A Quantitative Study of AI Usage and Dependency Among Students</h1>
+    <p class="org">Survey of 35 students at a data science institute</p>
+    <section>
+      <h2>In simple terms</h2>
+      <p>We asked 35 students how often they use AI and how much they rely on it. Most use it often, and many go to it first when stuck. Most also said they still try to understand the topic themselves.</p>
+    </section>
+    <section>
+      <h2>Objectives</h2>
+      <ul><li>Understand how, why and when students use AI.</li><li>Measure how dependent students are on AI tools.</li><li>Identify where students need to improve and how dependency could be reduced.</li></ul>
+    </section>
+    <section>
+      <h2>Method</h2>
+      <p>Responses were collected with a Google Forms questionnaire using five-point Likert scales, scored from 1 to 5, and analysed in Python.</p>
+      <ul><li><strong>AI Usage Index:</strong> eight questions (Q6–Q13) about everyday study and career tasks.</li><li><strong>AI Dependency Index:</strong> six questions (Q14–Q19) about reliance on AI.</li><li>Descriptive statistics, followed by a one-sample, right-tailed t-test against the neutral score of 3.</li></ul>
+    </section>
+    <section>
+      <h2>AI usage</h2>
+      <p>80% used AI often or very often. The mean usage index was 3.75 out of 5.</p>
+      <figure><a href="assets/images/research/usage.png"><img src="assets/images/research/usage.png" alt="Histogram of AI Usage Index scores"></a><figcaption>Distribution of the AI Usage Index.</figcaption></figure>
+      <div class="scroll"><table class="data"><tr><th>Activity</th><th>Mean score (out of 5)</th></tr><tr><td>Learning new concepts</td><td>4.03</td></tr><tr><td>Interview preparation</td><td>4.00</td></tr><tr><td>Exam or test preparation</td><td>3.91</td></tr><tr><td>Job or internship preparation</td><td>3.83</td></tr><tr><td>Summarising study material</td><td>3.63</td></tr><tr><td>Coding and debugging</td><td>3.57</td></tr><tr><td>Writing and rewriting</td><td>3.57</td></tr><tr><td>Finding or simplifying information</td><td>3.49</td></tr></table></div>
+    </section>
+    <section>
+      <h2>AI dependency</h2>
+      <p>The mean dependency index was 3.39 out of 5.</p>
+      <figure><a href="assets/images/research/dependency.png"><img src="assets/images/research/dependency.png" alt="Histogram of AI Dependency Index scores"></a><figcaption>Distribution of the AI Dependency Index.</figcaption></figure>
+      <ul><li>77.1% use AI as their first source of help when stuck.</li><li>62.9% said it had reduced the effort they put in.</li><li>57.1% find some tasks difficult without it.</li><li>22.9% sometimes accept answers without fully checking them.</li><li>74.3% make sure they understand a topic themselves.</li></ul>
+      <figure><a href="assets/images/research/learning.png"><img src="assets/images/research/learning.png" alt="Histogram of Independent Learning Score"></a><figcaption>Distribution of the Independent Learning Score.</figcaption></figure>
+    </section>
+    <section>
+      <h2>Hypothesis test</h2>
+      <p class="formula">H₀: μ ≤ 3 &nbsp; H₁: μ &gt; 3 &nbsp; (α = 0.05)<br>t = (x̄ − 3) / (s / √n), with n = 35 and 34 degrees of freedom<br>t = 3.85, one-tailed p = 0.0002</p>
+      <p><strong>Technical reading:</strong> we reject H₀. The data support a mean dependency score above 3.</p>
+      <p><strong>Simple reading:</strong> if the true average were neutral, a sample average this high would be very unlikely. This does not tell us that the dependency is large or harmful.</p>
+    </section>
+    <section>
+      <h2>Limitations</h2>
+      <ul><li>Small, self-selected sample from one institution.</li><li>Answers are self-reported.</li><li>A single point in time, so no causal conclusion.</li><li>The dependency index is exploratory and is not a validated measure of addiction.</li></ul>
+      <p><a href="https://github.com/HarshXtech/AI-dependency-research">Code on GitHub</a></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Harsh Gadhiya</p>
+  </footer>
+
+</body>
+</html>

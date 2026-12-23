@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimising Data Labelling for Semi-Supervised Machine Learning | Harsh Gadhiya</title>
+  <meta name="description" content="Semi-supervised truck detection on xView satellite imagery with SAM2 quality checks and targeted human review.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="index.html#about">Harsh Gadhiya</a>
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><a href="index.html#teaching">Teaching</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap article">
+    <p><a href="index.html#research">&larr; Back to research</a></p>
+    <h1>Optimising Data Labelling for Semi-Supervised Machine Learning</h1>
+    <p class="org">Group research project (six members), Lancaster University, with industry sponsor Informed Solutions</p>
+    <section>
+      <h2>In simple terms</h2>
+      <p>To teach a computer to find trucks in satellite photos, people normally have to draw a box around every truck. That is slow. We asked whether a partly trained model could draw most of the boxes itself, with people checking only the doubtful ones.</p>
+      <p>Letting the model learn from its own unchecked guesses made it worse, because it repeated its mistakes. Using a second model to filter the guesses, and having people check the most doubtful quarter, got close to the result of labelling everything by hand.</p>
+    </section>
+    <section>
+      <h2>Objectives</h2>
+      <ul><li>Compare semi-supervised pseudo-labelling with full manual labelling.</li><li>Test automated quality checks on pseudo-labels.</li><li>Decide where human review is most useful.</li><li>Explore whether unlabelled detections can suggest finer vehicle sub-classes.</li></ul>
+    </section>
+    <section>
+      <h2>My contribution</h2>
+      <p>Model training, running the training iterations, model evaluation and interpreting model confidence.</p>
+    </section>
+    <section>
+      <h2>Data</h2>
+      <p>We used xView satellite tiles of 640 × 640 pixels, where trucks are only about 10 to 50 pixels long. Twelve truck and trailer classes were merged into one. Splits were grouped by parent scene to prevent leakage between training and validation.</p>
+      <figure><a href="assets/images/research/classes.png"><img src="assets/images/research/classes.png" alt="Bar chart of truck box counts across twelve xView classes"></a><figcaption>The classes are highly imbalanced: 12,901 boxes are plain trucks and 160 are liquid tank tractors.</figcaption></figure>
+    </section>
+    <section>
+      <h2>Method</h2>
+      <ol><li>Train a YOLO11s seed model on 1,181 labelled tiles.</li><li>Predict pseudo-labels on a pool of 1,650 tiles.</li><li>Filter them with SAM2, using thresholds on confidence, mask score, mask coverage, overlap and box size.</li><li>Send the most uncertain 25% (412 tiles) for review.</li><li>Retrain and evaluate on a fixed set of 209 images (1,496 trucks, 76 unseen scenes).</li></ol>
+      <p>Predictions were matched one-to-one with true boxes using the Hungarian algorithm, at an IoU of at least 0.45 and a confidence threshold of 0.15.</p>
+      <p class="formula">F1 = 2 × Precision × Recall / (Precision + Recall)</p>
+    </section>
+    <section>
+      <h2>Results</h2>
+      <h3>Automated quality check</h3>
+      <figure><a href="assets/images/research/sam2.png"><img src="assets/images/research/sam2.png" alt="Charts of pseudo-label precision and false positives before and after SAM2"></a><figcaption>SAM2 raised precision from 35.99% to 45.23% and cut false positives from 4,326 to 2,382.</figcaption></figure>
+      <p>The filter also removed some correct boxes: true positives fell from 2,432 to 1,967 and pseudo-label F1 moved from 0.307 to 0.293.</p>
+      <h3>Effect on the detector</h3>
+      <figure><a href="assets/images/research/experiments.png"><img src="assets/images/research/experiments.png" alt="Bar chart of F1 and recall for four experiments"></a><figcaption>Unreviewed pseudo-labels reduced F1. Filtering with 25% review recovered 92.7% of the fully labelled F1.</figcaption></figure>
+      <div class="scroll"><table class="data"><tr><th>Experiment</th><th>F1</th><th>mAP@50</th></tr><tr><td>Seed only</td><td>0.412</td><td>0.277</td></tr><tr><td>Unreviewed pseudo-labels</td><td>0.329</td><td>0.126</td></tr><tr><td>SAM2 + 25% review</td><td>0.437</td><td>0.230</td></tr><tr><td>All pool tiles labelled</td><td>0.471</td><td>0.423</td></tr></table></div>
+      <p>The two metrics disagree. F1 is measured at one operating point, while mAP@50 covers the whole precision–recall curve. On mAP@50, the reviewed model did not beat the seed model.</p>
+      <h3>Annotation effort</h3>
+      <figure><a href="assets/images/research/effort.png"><img src="assets/images/research/effort.png" alt="Charts of annotation hours used and saved, and F1 against hours"></a><figcaption>Estimated pool annotation time fell from 70.28 to 11.47 hours. Full-archive figures are projections.</figcaption></figure>
+      <h3>Sub-class discovery</h3>
+      <figure><a href="assets/images/research/clusters.png"><img src="assets/images/research/clusters.png" alt="Charts of mean box area and class make-up for four clusters"></a><figcaption>k-means (k = 4) on shape and colour features of 4,295 crops. One cluster held much larger vehicles, mainly trailers and trucks.</figcaption></figure>
+    </section>
+    <section>
+      <h2>Limitations</h2>
+      <ul><li>Human review was simulated using ground-truth boxes.</li><li>Deadline runs used a subset of the unlabelled tiles and only 8 to 12 fine-tuning epochs.</li><li>Class imbalance affects what the clusters can reveal.</li><li>The results cover one dataset and one vehicle category.</li></ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Harsh Gadhiya</p>
+  </footer>
+
+</body>
+</html>
